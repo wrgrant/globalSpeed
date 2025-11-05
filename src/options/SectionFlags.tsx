@@ -36,7 +36,7 @@ export function SectionFlags(props: {}) {
       })
   }, [])
 
-  const [view, setView] = useStateView({language: true, darkTheme: true, fontSize: true, hideBadge: true, pinByDefault: true, initialContext: true, ghostMode: true, ghostModeUrlCondition: true, hideMediaView: true, freePitch: true, speedSlider: true, virtualInput: true, circleWidget: true, holdToSpeed: true})
+  const [view, setView] = useStateView({language: true, darkTheme: true, fontSize: true, hideBadge: true, pinByDefault: true, initialContext: true, ghostMode: true, ghostModeUrlCondition: true, hideMediaView: true, freePitch: true, speedSlider: true, virtualInput: true, circleWidget: true, holdToSpeed: true, itcRelativeMode: true})
   const [ viewAlt ] = useStateView({indicatorInit: true, hideIndicator: true})
   if (!view || !viewAlt) return <div></div>
 
@@ -214,6 +214,17 @@ export function SectionFlags(props: {}) {
           <span>{gvar.gsm.command.speedChangesPitch}</span>
           <Toggle value={!!view.freePitch} onChange={e => {
             setView({freePitch: !view.freePitch})
+          }}/>
+        </div>
+
+        {/* Interactive relative mode */}
+        <div className="field marginTop">
+          <div className="labelWithTooltip">
+            <span>Interactive relative mode</span>
+            <RegularTooltip title={"When enabled, interactive adjustments use the current mouse X as baseline for relative movements."} align="right"/>
+          </div>
+          <Toggle value={!!view.itcRelativeMode} onChange={e => {
+            setView({itcRelativeMode: !view.itcRelativeMode})
           }}/>
         </div>
 

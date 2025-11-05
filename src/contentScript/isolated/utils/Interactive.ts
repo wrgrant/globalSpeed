@@ -21,6 +21,8 @@ export class Interactive extends Popover {
     latestXy: ReturnType<typeof extractClient>
     inits: ItcInit[]
     sole: ItcInit
+    // baseline normalised position (0..1) captured at invocation for relative mode
+    baseNormal: number
     slider = document.createElement('div')
     ref = document.createElement('div')
     cancelButton = m(`<button class="cancel"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M5.72 5.72a.75.75 0 0 1 1.06 0L12 10.94l5.22-5.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L13.06 12l5.22 5.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L12 13.06l-5.22 5.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L10.94 12 5.72 6.78a.75.75 0 0 1 0-1.06Z"></path></svg></button>`) as HTMLButtonElement
@@ -60,8 +62,21 @@ export class Interactive extends Popover {
         this.inits = inits
         this.sole = this.inits.length === 1 ? this.inits[0] : undefined
         if (!this.inits.length) return 
-        if (this.sole) {
-            this.ref.style.transform = `translateX(calc((100vw - ${2 * BLEEDING}px) * ${this.sole.relative ? 0.5 : inverseLerp(this.sole.sliderMin, this.sole.sliderMax, this.sole.original)} + ${BLEEDING}px - ${REF_WIDTH * 0.5}px))`
+        // determine baseline normalised X position from last known pointer if available
+        const usable = window.innerWidth - 2 * BLEEDING
+        if (gvar.os?.eListen?.lastClientX != null) {
+            const raw = (gvar.os.eListen.lastClientX - BLEEDING) / usable
+            this.baseNormal = clamp(0, 1, raw)
+        } else if (this.sole) {
+            // fallback to showing the current value as baseline
+            this.baseNormal = clamp(0, 1, inverseLerp(this.sole.sliderMin, this.sole.sliderMax, this.sole.original))
+        } else {
+            this.baseNormal = 0.5
+        }
+
+        // show reference dot only when there's a sole init and we're NOT in relative mode
+        if (this.sole && !this.sole.relative) {
+            this.ref.style.transform = `translateX(calc((100vw - ${2 * BLEEDING}px) * ${inverseLerp(this.sole.sliderMin, this.sole.sliderMax, this.sole.original)} + ${BLEEDING}px - ${REF_WIDTH * 0.5}px))`
             this.ref.style.display = "block"
         } else {
             this.ref.style.display = "none"
@@ -187,8 +202,14 @@ export class Interactive extends Popover {
         // const init = this.init
         for (let init of this.inits) {
             const dry = init.seekOnce && !final
-            if (init.relative) {
-                this.send(init, (normal * 2 - 1) * init.step, true, dry)
+            // If either the init requests relative mode or the background requested
+            // pointer-baseline mode, treat movement as relative delta from baseline.
+            if (init.relative || init.usePointerBaseline) {
+                const base = this.baseNormal ?? 0.5
+                const deltaNormal = (normal - base) * 2
+                // step should be defined; if not, best-effort fallback to slider range
+                const step = init.step ?? ((init.sliderMax != null && init.sliderMin != null) ? (init.sliderMax - init.sliderMin) / 2 : 1)
+                this.send(init, deltaNormal * step, true, dry)
             } else {
                 const newValue = lerp(init.sliderMin, init.sliderMax, normal)
                 this.send(init, newValue, false, dry)
