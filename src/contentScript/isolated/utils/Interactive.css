@@ -30,47 +30,46 @@
             border-radius: 50%;
             opacity: 0.8;
         }
+    }
 
-        .baseline {
-            position: fixed;
-            left: 0;
-            width: 2px;
-            height: 16px;
-            background: rgba(255, 165, 0, 0.95);
-            transform: translateX(50%);
-            pointer-events: none;
-            z-index: 2147483646;
-        }
+    .baseline {
+        position: fixed;
+        left: 0;
+        width: 2px;
+        height: 16px;
+        background: rgba(255, 165, 0, 0.95);
+        pointer-events: none;
+        z-index: 2147483646;
+    }
 
-        .delta {
-            position: fixed;
-            left: 0;
-            height: 16px;
-            background: rgba(255, 165, 0, 0.25);
-            pointer-events: none;
-            z-index: 2147483645;
-            display: none;
-        }
+    .delta {
+        position: fixed;
+        left: 0;
+        height: 16px;
+        background: rgba(255, 165, 0, 0.25);
+        pointer-events: none;
+        z-index: 2147483645;
+        display: none;
+    }
 
-        .delta .arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 0;
-            height: 0;
-            border-top: 6px solid transparent;
-            border-bottom: 6px solid transparent;
-        }
+    .delta .arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0;
+        height: 0;
+        border-top: 6px solid transparent;
+        border-bottom: 6px solid transparent;
+    }
 
-        .delta .arrow.left {
-            left: -8px;
-            border-right: 8px solid rgba(255,165,0,0.9);
-        }
+    .delta .arrow.left {
+        left: -8px;
+        border-right: 8px solid rgba(255,165,0,0.9);
+    }
 
-        .delta .arrow.right {
-            right: -8px;
-            border-left: 8px solid rgba(255,165,0,0.9);
-        }
+    .delta .arrow.right {
+        right: -8px;
+        border-left: 8px solid rgba(255,165,0,0.9);
     }
 
 

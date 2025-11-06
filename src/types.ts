@@ -94,6 +94,7 @@ export type State = {
   freshKeybinds?: boolean,
   holdToSpeed?: number
   itcRelativeMode?: boolean
+  itcShowVisualFeedback?: boolean
 } & Context
 
 export type StoredKey = `${"t" | "r"}:${number}:${keyof Context | "isPinned"}` | `${"g" | "x"}:${keyof State}`
@@ -447,6 +448,8 @@ export type ItcInit = {
   // When true, the content script should capture the pointer X at invocation and
   // use movements relative to that baseline (instead of mapping absolute screen X).
   usePointerBaseline?: boolean,
+  // When true, show visual feedback (baseline and delta indicators) for pointer-baseline mode
+  showVisualFeedback?: boolean,
 
   wasPaused?: boolean
 }

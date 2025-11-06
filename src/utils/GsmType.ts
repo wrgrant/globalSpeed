@@ -230,6 +230,10 @@ export type Gsm = {
       grantPermission: string,
       grantPermissionTooltip: string,
       speedSlider: string,
+      itcRelativeMode: string,
+      itcRelativeModeTooltip: string,
+      itcShowVisualFeedback: string,
+      itcShowVisualFeedbackTooltip: string,
       textSize: string,
       speedPresets: string,
       widget: {

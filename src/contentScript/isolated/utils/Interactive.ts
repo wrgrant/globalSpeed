@@ -103,7 +103,8 @@ export class Interactive extends Popover {
 
         // if any init requests pointer-baseline UI, show baseline indicator
         const showBaseline = this.inits.some(i => i.usePointerBaseline)
-        if (showBaseline) {
+        const showVisualFeedback = this.inits.some(i => i.usePointerBaseline && (i.showVisualFeedback ?? true))
+        if (showBaseline && showVisualFeedback) {
             const px = `calc((100vw - ${2 * BLEEDING}px) * ${this.baseNormal} + ${BLEEDING}px)`
             this.baseline.style.display = 'block'
             this.baseline.style.transform = `translateX(${px})`
@@ -249,7 +250,8 @@ export class Interactive extends Popover {
         
         if (SLIDER_SHOW) this.slider.style.transform = `translateX(calc((100vw - ${2 * BLEEDING}px) * ${normal} + ${BLEEDING}px - ${SLIDER_WIDTH * 0.5}px))`
         // update baseline/delta visuals if visible
-        if (this.delta.style.display === 'block') {
+        const showVisualFeedback = this.inits.some(i => i.usePointerBaseline && (i.showVisualFeedback ?? true))
+        if (this.delta.style.display === 'block' && showVisualFeedback) {
             const usable = window.innerWidth - 2 * BLEEDING
             const basePx = BLEEDING + (this.baseNormal ?? 0.5) * usable
             const curPx = BLEEDING + normal * usable

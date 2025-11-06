@@ -1,5 +1,5 @@
 {
-  ":appName": "Global Speed",
+  ":appName": "Global Speed FOO",
   ":appDesc": "Universal speed control for video and audio.",
   "_scale": 1.0,
   "_lang": "en", 
@@ -241,6 +241,10 @@
       "grantPermissionTooltip": "To enable full functionality, including embed video support, this permission must be enabled. For limited functionality, you can enable on a site-by-site basis by right clicking the toolbar icon.",
 
       "speedSlider": "Speed slider",
+      "itcRelativeMode": "Interactive relative mode",
+      "itcRelativeModeTooltip": "When enabled, interactive adjustments use the current mouse X position as baseline for relative movements.",
+      "itcShowVisualFeedback": "Show visual feedback",
+      "itcShowVisualFeedbackTooltip": "Show baseline and delta indicators when using interactive relative mode.",
       "textSize": "Text size",
       "speedPresets": "Speed presets",
       "widget": {
