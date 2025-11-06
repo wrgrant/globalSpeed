@@ -36,7 +36,7 @@ export function SectionFlags(props: {}) {
       })
   }, [])
 
-  const [view, setView] = useStateView({language: true, darkTheme: true, fontSize: true, hideBadge: true, pinByDefault: true, initialContext: true, ghostMode: true, ghostModeUrlCondition: true, hideMediaView: true, freePitch: true, speedSlider: true, virtualInput: true, circleWidget: true, holdToSpeed: true})
+  const [view, setView] = useStateView({language: true, darkTheme: true, fontSize: true, hideBadge: true, pinByDefault: true, initialContext: true, ghostMode: true, ghostModeUrlCondition: true, hideMediaView: true, freePitch: true, speedSlider: true, virtualInput: true, circleWidget: true, holdToSpeed: true, itcRelativeMode: true, itcShowVisualFeedback: true})
   const [ viewAlt ] = useStateView({indicatorInit: true, hideIndicator: true})
   if (!view || !viewAlt) return <div></div>
 
@@ -216,6 +216,30 @@ export function SectionFlags(props: {}) {
             setView({freePitch: !view.freePitch})
           }}/>
         </div>
+
+        {/* Interactive relative mode */}
+        <div className="field marginTop">
+          <div className="labelWithTooltip">
+            <span>{gvar.gsm.options.flags.itcRelativeMode}</span>
+            <RegularTooltip title={gvar.gsm.options.flags.itcRelativeModeTooltip} align="right"/>
+          </div>
+          <Toggle value={!!view.itcRelativeMode} onChange={e => {
+            setView({itcRelativeMode: !view.itcRelativeMode})
+          }}/>
+        </div>
+
+        {/* Show visual feedback */}
+        {!!view.itcRelativeMode && (
+          <div className="field indent">
+            <div className="labelWithTooltip">
+              <span>{gvar.gsm.options.flags.itcShowVisualFeedback}</span>
+              <RegularTooltip title={gvar.gsm.options.flags.itcShowVisualFeedbackTooltip} align="right"/>
+            </div>
+            <Toggle value={!!view.itcShowVisualFeedback} onChange={e => {
+              setView({itcShowVisualFeedback: !view.itcShowVisualFeedback})
+            }}/>
+          </div>
+        )}
 
         {/* Speed slider  */}
         <div className="field speedSlider">

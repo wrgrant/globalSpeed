@@ -1,5 +1,9 @@
 
 export class EventsListener {
+  // last known pointer/mouse client coordinates (updated on move events)
+  lastClientX?: number
+  lastClientY?: number
+
     keyDownCbs: Set<(e: KeyboardEvent) => void> = new Set()
     keyUpCbs: Set<(e: KeyboardEvent) => void> = new Set()
     
@@ -67,6 +71,10 @@ export class EventsListener {
       })
     }
     handlePointerMove = (e: PointerEvent) => {
+      try {
+        this.lastClientX = (e as PointerEvent).clientX
+        this.lastClientY = (e as PointerEvent).clientY
+      } catch {}
       this.pointerMoveCbs.forEach(cb => {
         cb(e)
       })
@@ -82,6 +90,10 @@ export class EventsListener {
       })
     }
     handleMouseMove = (e: MouseEvent) => {
+      try {
+        this.lastClientX = (e as MouseEvent).clientX
+        this.lastClientY = (e as MouseEvent).clientY
+      } catch {}
       this.mouseMoveCbs.forEach(cb => {
         cb(e)
       })
@@ -107,6 +119,15 @@ export class EventsListener {
       })
     }
     handleTouchMove = (e: TouchEvent) => {
+      try {
+        if (e.touches && e.touches[0]) {
+          this.lastClientX = e.touches[0].clientX
+          this.lastClientY = e.touches[0].clientY
+        } else if (e.changedTouches && e.changedTouches[0]) {
+          this.lastClientX = e.changedTouches[0].clientX
+          this.lastClientY = e.changedTouches[0].clientY
+        }
+      } catch {}
       this.touchMoveCbs.forEach(cb => {
         cb(e)
       })

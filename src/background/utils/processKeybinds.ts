@@ -674,6 +674,10 @@ async function processAdjustMode(args: CommandHandlerArgs) {
 async function getItcInit(args: CommandHandlerArgs): Promise<ItcInit> {
   const { kb, commandInfo: command, tabInfo, media  } = args 
   const ref = command.ref || command.getRef(command, kb) 
+  // read global toggle for pointer-relative interactive mode
+  const globalItc = (await fetchView({itcRelativeMode: true, itcShowVisualFeedback: true}))
+  const globalItcMode = globalItc.itcRelativeMode
+  const showVisualFeedback = globalItc.itcShowVisualFeedback ?? true // default to true if not set
 
   let init: ItcInit = {
     relative: kb.adjustMode === AdjustMode.ITC_REL,
@@ -688,6 +692,11 @@ async function getItcInit(args: CommandHandlerArgs): Promise<ItcInit> {
     dontReleaseKeyUp: (kb.trigger || Trigger.LOCAL) === Trigger.LOCAL ? kb.noHold : undefined,
     kb
   } 
+
+  if (globalItcMode) {
+    init.usePointerBaseline = true
+    init.showVisualFeedback = showVisualFeedback
+  }
 
   if (kb.command === "seek" || kb.command === "volume") {
     if (!tabInfo || !media.duration) return
